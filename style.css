@@ -1,50 +1,88 @@
+/* 1. Box model global: ukuran elemen sudah termasuk padding & border */
 * {
   box-sizing: border-box;
 }
 
+/* 2. Dasar halaman */
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  max-width: 640px;
+  max-width: 720px;
   margin: 40px auto;
   padding: 0 20px;
   line-height: 1.6;
-  color: #222;
-  background: #fafafa;
+  color: #1f2937;
+  background: #f8fafc;
 }
 
+/* 3. Header */
 header {
   margin-bottom: 32px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-h1 {
-  margin: 0 0 4px 0;
+header h1 {
+  margin: 0 0 8px;
   font-size: 2rem;
 }
 
-h2 {
-  margin-top: 0;
-  font-size: 1.25rem;
+header p {
+  margin: 4px 0;
+  color: #475569;
 }
 
-.card {
-  background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
+/* 4. Daftar kartu lomba: FLEXBOX */
+.events {
+  display: flex;
+  flex-direction: column; /* kartu menumpuk vertikal */
+  gap: 16px;              /* jarak antar kartu */
+}
+
+/* 5. Satu kartu lomba */
+.event-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   padding: 20px;
-  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-ul {
-  padding-left: 20px;
-  margin: 0;
+.event-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
 }
 
+.meta {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 12px;
+}
+
+.event-card p {
+  margin: 0 0 16px;
+}
+
+/* 6. Tombol */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+/* 7. Footer */
 footer {
   margin-top: 40px;
   padding-top: 16px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid #e2e8f0;
   font-size: 0.875rem;
-  color: #666;
+  color: #64748b;
 }
