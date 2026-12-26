@@ -14,25 +14,86 @@
     </header>
 
     <main>
-  <section class="events-section">
-    <div class="controls">
-      <label for="search">Cari lomba:</label>
-      <input type="search" id="search" placeholder="Nama lomba..." />
+      <section class="events-section">
+        <div class="controls">
+          <label for="search">Cari lomba:</label>
+          <input type="search" id="search" placeholder="Nama lomba..." />
 
-      <div class="filters" role="group" aria-label="Filter kategori">
-        <button class="filter-btn active" data-category="all">Semua</button>
-        <button class="filter-btn" data-category="SD">SD</button>
-        <button class="filter-btn" data-category="SMP">SMP</button>
-        <button class="filter-btn" data-category="SMA">SMA</button>
-        <button class="filter-btn" data-category="Mahasiswa">Mahasiswa</button>
-      </div>
-    </div>
+          <div class="filters" role="group" aria-label="Filter kategori">
+            <button class="filter-btn active" data-category="all">Semua</button>
+            <button class="filter-btn" data-category="SD">SD</button>
+            <button class="filter-btn" data-category="SMP">SMP</button>
+            <button class="filter-btn" data-category="SMA">SMA</button>
+            <button class="filter-btn" data-category="Mahasiswa">
+              Mahasiswa
+            </button>
+          </div>
+        </div>
 
-    <h2>Lomba Terbaru</h2>
+        <section class="add-event">
+          <h2>Tambah Lomba Baru</h2>
 
-    <!-- HANYA container kosong ini yang boleh ada. Jangan isi article manual di sini -->
-    <div id="event-list" class="events" aria-live="polite"></div>
-  </section>
-</main>
+          <form id="event-form" novalidate>
+            <div class="form-row">
+              <label for="title">Nama Lomba *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                required
+                minlength="3"
+                placeholder="Contoh: Olimpiade Sains Nasional 2026"
+              />
+            </div>
 
-<script src="app.js" defer></script>
+            <div class="form-row">
+              <label for="category">Kategori *</label>
+              <select id="category" name="category" required>
+                <option value="">-- Pilih kategori --</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+                <option value="Mahasiswa">Mahasiswa</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="deadline">Deadline *</label>
+              <input type="date" id="deadline" name="deadline" required />
+            </div>
+
+            <div class="form-row">
+              <label for="description">Deskripsi</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Deskripsi singkat lomba..."
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="image">URL Poster (opsional)</label>
+              <input
+                type="url"
+                id="image"
+                name="image"
+                placeholder="https://..."
+              />
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-submit">Tambah Lomba</button>
+          </form>
+        </section>
+        <h2>Lomba Terbaru</h2>
+
+        <!-- HANYA container kosong ini yang boleh ada. Jangan isi article manual di sini -->
+        <div id="event-list" class="events" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -69,17 +69,17 @@ function renderEvents() {
     .map(
       (event) => `
       <article class="event-card">
-        <h3>${event.title}</h3>
+        <h3>${escapeHTML(event.title)}</h3>
         <p class="meta">
-          Kategori: <strong>${event.category}</strong> &middot;
-          Deadline: <time datetime="${event.deadline}">${formatDate(event.deadline)}</time>
+          Kategori: <strong>${escapeHTML(event.category)}</strong> &middot;
+          Deadline: <time datetime="${escapeHTML(event.deadline)}">${formatDate(event.deadline)}</time>
         </p>
         ${
           event.image
-            ? `<img src="${event.image}" alt="Poster ${event.title}" class="event-image" />`
+            ? `<img src="${escapeHTML(event.image)}" alt="Poster ${escapeHTML(event.title)}" class="event-image" />`
             : ""
         }
-        <p>${event.description}</p>
+        <p>${escapeHTML(event.description)}</p>
         <a href="#" class="btn">Lihat Detail</a>
       </article>
     `,
@@ -107,3 +107,62 @@ searchInput.addEventListener("input", (e) => {
 
 // 8. Render awal saat halaman dibuka
 renderEvents();
+
+// 9. Escape HTML untuk mencegah XSS
+function escapeHTML(str) {
+  const div = document.createElement("div");
+  div.textContent = str ?? "";
+  return div.innerHTML;
+}
+
+// 10. Referensi form
+const eventForm = document.getElementById("event-form");
+const formErrorEl = document.getElementById("form-error");
+
+eventForm.addEventListener("submit", (e) => {
+  e.preventDefault(); // cegah reload halaman
+
+  // Ambil nilai form
+  const formData = new FormData(eventForm);
+  const title = formData.get("title").trim();
+  const category = formData.get("category");
+  const deadline = formData.get("deadline");
+  const description = formData.get("description").trim();
+  const image = formData.get("image").trim();
+
+  // Validasi manual
+  const errors = [];
+  if (title.length < 3) errors.push("Nama lomba minimal 3 karakter.");
+  if (!category) errors.push("Kategori wajib dipilih.");
+  if (!deadline) errors.push("Deadline wajib diisi.");
+  if (deadline && new Date(deadline) < new Date(new Date().toDateString())) {
+    errors.push("Deadline tidak boleh di masa lalu.");
+  }
+
+  if (errors.length > 0) {
+    formErrorEl.textContent = errors.join(" ");
+    formErrorEl.hidden = false;
+    return;
+  }
+
+  // Sembunyikan error
+  formErrorEl.hidden = true;
+
+  // Buat objek event baru
+  const newEvent = {
+    id: events.length > 0 ? Math.max(...events.map((ev) => ev.id)) + 1 : 1,
+    title,
+    category,
+    deadline,
+    description: description || "Deskripsi belum tersedia.",
+    image: image || undefined,
+  };
+
+  // Tambahkan ke array & render ulang
+  events.push(newEvent);
+  renderEvents();
+
+  // Reset form + fokus ke input pertama
+  eventForm.reset();
+  document.getElementById("title").focus();
+});
