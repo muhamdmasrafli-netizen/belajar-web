@@ -5,7 +5,10 @@
 
 /* 2. Dasar halaman */
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   max-width: 720px;
   margin: 40px auto;
   padding: 0 20px;
@@ -35,7 +38,7 @@ header p {
 .events {
   display: flex;
   flex-direction: column; /* kartu menumpuk vertikal */
-  gap: 16px;              /* jarak antar kartu */
+  gap: 16px; /* jarak antar kartu */
 }
 
 /* 5. Satu kartu lomba */
@@ -85,4 +88,67 @@ footer {
   border-top: 1px solid #e2e8f0;
   font-size: 0.875rem;
   color: #64748b;
+}
+/* Kontrol pencarian & filter */
+.controls {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controls label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.controls input[type="search"] {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.filter-btn:hover {
+  background: #f1f5f9;
+}
+
+.filter-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.empty-state {
+  color: #64748b;
+  font-style: italic;
+  padding: 20px 0;
+}
+
+.event-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
 }

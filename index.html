@@ -10,48 +10,29 @@
     <header>
       <h1>Direktori Info Lomba</h1>
       <p>Temukan lomba untuk SD, SMP, SMA, dan Mahasiswa.</p>
-      <
       <p><small>Repo ini dibuat pada 22 Desember 2026.</small></p>
     </header>
 
     <main>
-      <section class="events">
-        <h2>Lomba Terbaru</h2>
+  <section class="events-section">
+    <div class="controls">
+      <label for="search">Cari lomba:</label>
+      <input type="search" id="search" placeholder="Nama lomba..." />
 
-        <article class="event-card">
-          <h3>Lomba Young Essay ESCAPE UI 2026</h3>
-          <p class="meta">
-            Kategori: <strong>SMA</strong> · Deadline:
-            <time datetime="2026-12-27">27 Desember 2026</time>
-          </p>
-          <p>Deskripsi singkat lomba.</p>
-          <a href="#" class="btn">Lihat Detail 1</a>
-        </article>
+      <div class="filters" role="group" aria-label="Filter kategori">
+        <button class="filter-btn active" data-category="all">Semua</button>
+        <button class="filter-btn" data-category="SD">SD</button>
+        <button class="filter-btn" data-category="SMP">SMP</button>
+        <button class="filter-btn" data-category="SMA">SMA</button>
+        <button class="filter-btn" data-category="Mahasiswa">Mahasiswa</button>
+      </div>
+    </div>
 
-        <article class="event-card">
-          <h3>GM MUN 23rd Edition</h3>
-          <p class="meta">
-            Kategori: <strong>SMP</strong> · Deadline:
-            <time datetime="2027-01-31">31 Januari 2027</time>
-          </p>
-          <p>Deskripsi singkat lomba.</p>
-          <a href="#" class="btn">Lihat Detail 2</a>
-        </article>
+    <h2>Lomba Terbaru</h2>
 
-        <article class="event-card">
-          <h3>Lomba Poster Ilmiah dan IEC ESCAPE UI 2026</h3>
-          <p class="meta">
-            Kategori: <strong>Mahasiswa</strong> · Deadline:
-            <time datetime="2026-12-27">27 Desember 2026</time>
-          </p>
-          <p>Deskripsi singkat lomba.</p>
-          <a href="#" class="btn">Lihat Detail 3</a>
-        </article>
-      </section>
-    </main>
+    <!-- HANYA container kosong ini yang boleh ada. Jangan isi article manual di sini -->
+    <div id="event-list" class="events" aria-live="polite"></div>
+  </section>
+</main>
 
-    <footer>
-      <p>&copy; 2026 Muhamad Rafli</p>
-    </footer>
-  </body>
-</html>
+<script src="app.js" defer></script>
